@@ -22,6 +22,11 @@ alias dirs="dirs -v"
 alias vi="vim"
 alias lld="ls -lda"
 
+# Default Slurm output columns (used when -o/-O is not given).
+# Field names: sacct --helpformat, squeue --helpFormat
+export SACCT_FORMAT="JobID%15,JobName%20,User%22,Partition%14,State%12,ExitCode,Start,End,Elapsed,NNodes,NodeList%60"
+export SQUEUE_FORMAT2="JobID:12 ,Partition:14 ,Name:20 ,UserName:22 ,State:10 ,TimeUsed:12 ,NumNodes:6 ,ReasonList:60"
+
 qcd () {
 	# accept 1 argument that is a string key, and perform a different
 	# "pushd" operation for each key
