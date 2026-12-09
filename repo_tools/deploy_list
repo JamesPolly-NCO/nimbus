@@ -1,0 +1,8 @@
+# deploy_list: repo paths that get copied into $HOME.
+# Read by populate_homedir.sh (as an rsync --files-from list) and by
+# diff_checks.sh. Paths are relative to the repo root; a trailing slash
+# means the whole directory. Blank lines and lines starting with '#'
+# are ignored.
+.bashrc
+.vimrc
+tools/
