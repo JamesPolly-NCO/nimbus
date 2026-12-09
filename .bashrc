@@ -8,7 +8,7 @@ export PATH="$HOME/.local/bin:$PATH"
 
 # Default Slurm output (used when -o/-O is not given).
 # Field names: sacct --helpformat, squeue --helpFormat, sinfo --helpformat
-export SACCT_FORMAT="JobID%15,JobName%20,User%26,Partition%14,State%12,ExitCode,Start,End,Elapsed,NNodes,NodeList%60"
+export SACCT_FORMAT="JobID%15,JobName%20,User%16,Partition%14,State%12,ExitCode,Start%12,End%12,Elapsed,NNodes,NodeList%40,WorkDir%70"
 export SQUEUE_FORMAT2="JobID:12 ,Partition:14 ,Name:20 ,UserName:26 ,State:10 ,TimeUsed:12 ,NumNodes:6 ,ReasonList:60"
 export SQUEUE_SORT="P,t"
 export SINFO_FORMAT="%20P %.5a %.6D %.12T %N"
