@@ -43,3 +43,4 @@ complete -W "homec1b" qcd
 
 # TODO: add completion functionality for programs e.g.
 # https://www.gnu.org/software/bash/manual/html_node/A-Programmable-Completion-Example.html
+export PATH="$HOME/.local/bin:$PATH"
