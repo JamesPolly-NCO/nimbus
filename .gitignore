@@ -1,4 +1,4 @@
-nimbus_eae_venv/
+env/nimbus_eae_venv/
 __pycache__/
 *.pyc
 
