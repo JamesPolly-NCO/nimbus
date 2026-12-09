@@ -1,5 +1,5 @@
 #!/bin/bash
-# populate_homedir.sh: Populate wcoss2 home directory with contents of repository.
+# populate_homedir.sh: Populate home directory with contents of repository.
 # James Polly 20250729
 #
 # To be executed from root of "nimbus" repo.
