@@ -20,10 +20,10 @@ cloud-based HPC cluster (GCP) used for numerical weather prediction.
 | `repo_tools/` | Scripts for maintaining this repo and syncing it to `$HOME` | No |
 | `spa_tools/` | Older production-support (SPA) tools, mostly from WCOSS2 | No |
 | `benchmarks/` | OSU micro-benchmark builds and latency tests (nimbus vs wcoss2) | No |
-| `env/` | Python venv setup and git config helper | No |
+| `env/` | Python venvs: `setup_venv.sh <name>` builds `env/<name>_venv` from `env/requirements/<name>.txt` | No |
 | `vms/` | Ansible-based GCP VM provisioner | No |
 
-Git ignores large local-only trees: `env/nimbus_eae_venv/`,
+Git ignores large local-only trees: venvs in `env/*_venv/`,
 `vms/nimbus-eae-ansible/` (contains a venv) and the OSU benchmark source/build
 trees. Don't walk the repo with `find`; use `git ls-files` or target specific
 paths.
@@ -48,6 +48,16 @@ When adding a new tool:
 3. Before running `populate_homedir.sh`, run `diff_checks.sh`. If a home copy
    has changes the repo doesn't (e.g. an installer appended to `~/.bashrc`),
    bring them into the repo first so they aren't overwritten.
+
+## Python venvs
+
+- One venv per file in `env/requirements/<name>.txt`. Its first line is
+  `# python: <interpreter>` (e.g. `python3.12`); `env/setup_venv.sh <name>`
+  reads it and builds or updates `env/<name>_venv`.
+- Pin exact versions. `nimbus_eae` is stuck on Python 3.9 because of its old
+  pins; use a recent Python (3.12 is installed) for new venvs.
+- `just` comes from the PyPI package `rust-just`. The package named plain
+  `just` is unrelated.
 
 ## Script conventions
 

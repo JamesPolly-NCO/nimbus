@@ -13,7 +13,7 @@ environment can be rebuilt or synced onto a new home directory.
 | `repo_tools/` | Scripts for maintaining this repo and syncing it to `$HOME` |
 | `spa_tools/` | Production-support tools carried over from WCOSS2 |
 | `benchmarks/` | OSU micro-benchmark builds and network latency tests |
-| `env/` | Python virtual environment setup and git config helper |
+| `env/` | Python venv setup (one requirements file per venv) and git config helper |
 | `vms/` | Ansible-based GCP VM provisioner (see `vms/README.md`) |
 
 ## Deploying to your home directory
@@ -58,3 +58,24 @@ installer appending to `~/.bashrc`), populating would overwrite that edit.
   directory is listed.
 - To deploy a file or directory from anywhere else, add its path to
   `repo_tools/deploy_list`.
+
+## Python virtual environments
+
+Each venv is defined by one requirements file in `env/requirements/`. The
+first line names the Python interpreter to build it with:
+
+| Name | Python | Purpose |
+|---|---|---|
+| `nimbus_eae` | 3.9 | Plotting and analysis (numpy, pandas, matplotlib) |
+| `troubleshoot` | 3.12 | Cluster troubleshooting tools, currently `just` |
+
+Create or update a venv with:
+
+```bash
+./env/setup_venv.sh <name>              # builds env/<name>_venv
+source env/<name>_venv/bin/activate
+```
+
+To add a venv, create `env/requirements/<name>.txt` with a
+`# python: <interpreter>` line followed by the packages. Venv directories
+(`env/*_venv/`) are git-ignored.

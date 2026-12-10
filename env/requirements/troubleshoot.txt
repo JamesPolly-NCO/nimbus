@@ -1,0 +1,5 @@
+# python: python3.12
+# troubleshoot: tools for cluster troubleshooting.
+#   rust-just: the `just` command runner (https://just.systems), shipped as a
+#   prebuilt binary. NOTE: the PyPI package named plain "just" is unrelated.
+rust-just==1.59.0
